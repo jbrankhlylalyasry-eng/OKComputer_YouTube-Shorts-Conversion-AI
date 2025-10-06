@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - ShortifyAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-text { font-family: 'Poppins', sans-serif; }
+        .gradient-mesh {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease-in-out infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .pricing-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .pricing-card.featured {
+            border: 2px solid #0066ff;
+            transform: scale(1.05);
+        }
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #0066ff, #0052cc);
+            color: white;
+            text-align: center;
+            padding: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        .pricing-card.featured .card-content {
+            margin-top: 2rem;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0066ff, #0052cc);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 102, 255, 0.3);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #0066ff;
+            color: #0066ff;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: #0066ff;
+            color: white;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #0066ff;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .feature-check {
+            color: #00cc66;
+        }
+        .feature-cross {
+            color: #ff4444;
+        }
+        .calculator-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-gray-900/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">S</span>
+                    </div>
+                    <span class="hero-text text-xl font-bold">ShortifyAI</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-gray-300 hover:text-white">Home</a>
+                    <a href="features.html" class="nav-link text-gray-300 hover:text-white">Features</a>
+                    <a href="#" class="nav-link text-white font-medium">Pricing</a>
+                    <button class="btn-primary px-6 py-2 rounded-lg text-white font-medium">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-16 gradient-mesh overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="hero-text text-5xl md:text-6xl font-bold mb-6 text-white">
+                Simple, Transparent Pricing
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-3xl mx-auto">
+                Choose the perfect plan for your content creation needs. All plans include our core AI features with unlimited potential.
+            </p>
+            
+            <!-- Billing Toggle -->
+            <div class="flex items-center justify-center space-x-4 mb-8">
+                <span class="text-gray-400">Monthly</span>
+                <button id="billing-toggle" class="relative inline-flex h-6 w-11 items-center rounded-full bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                    <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1"></span>
+                </button>
+                <span class="text-gray-400">Yearly</span>
+                <span class="bg-green-500 text-white px-2 py-1 rounded text-sm font-medium">Save 20%</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Starter Plan -->
+                <div class="pricing-card glass-card rounded-2xl p-8">
+                    <div class="card-content">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold text-white mb-2">Starter</h3>
+                            <p class="text-gray-400 mb-4">Perfect for beginners</p>
+                            <div class="mb-4">
+                                <span class="text-4xl font-bold text-white" data-monthly="0" data-yearly="0">$0</span>
+                                <span class="text-gray-400">/month</span>
+                            </div>
+                            <button class="btn-secondary w-full py-3 px-6 rounded-lg font-semibold">
+                                Get Started Free
+                            </button>
+                        </div>
+                        
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-300">5 videos per month</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-300">Basic AI clip detection</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-300">720p export quality</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-300">Standard support</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-300">Watermarked exports</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="pricing-card glass-card rounded-2xl featured">
+                    <div class="card-content">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold text-white mb-2">Pro</h3>
+                            <p class="text-gray-400 mb-4">For serious creators</p>
+                            <div class="mb-4">
+                                <span class="text-4xl font-bold text-white" data-monthly="29" data-yearly="23">$29</span>
+                                <span class="text-gray-400">/month</span>
+                            </div>
+                            <button class="btn-primary w-full py-3 px-6 rounded-lg font-semibold">
+                                Start Free Trial
+                            </button>
+                        </div>
+                        
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-300">Unlimited videos</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-300">Advanced AI features</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-300">4K export quality</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-300">Priority support</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-300">No watermarks</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-300">Batch processing</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-300">Viral prediction AI</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card glass-card rounded-2xl p-8">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-white mb-2">Enterprise</h3>
+                        <p class="text-gray-400 mb-4">For teams and agencies</p>
+                        <div class="mb-4">
+                            <span class="text-4xl font-bold text-white">Custom</span>
+                        </div>
+                        <button class="btn-secondary w-full py-3 px-6 rounded-lg font-semibold">
+                            Contact Sales
+                        </button>
+                    </div>
+                    
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-300">Everything in Pro</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-300">Team collaboration</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-300">Custom integrations</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-300">Dedicated support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-300">SLA guarantee</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-300">Advanced analytics</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 feature-check mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-gray-300">White-label options</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Calculator -->
+    <section class="py-20 calculator-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="hero-text text-4xl font-bold mb-4 text-white">Calculate Your Savings</h2>
+                <p class="text-xl text-gray-400">See how much time and money ShortifyAI can save you</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <!-- Calculator Inputs -->
+                    <div class="glass-card rounded-2xl p-8">
+                        <h3 class="text-xl font-bold mb-6 text-white">Your Current Workflow</h3>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-300">Videos per month</label>
+                                <input type="range" id="video-slider" min="1" max="50" value="10" class="w-full">
+                                <div class="flex justify-between text-sm text-gray-400 mt-1">
+                                    <span>1</span>
+                                    <span id="video-count" class="text-white font-medium">10</span>
+                                    <span>50</span>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-300">Hours per video (manual editing)</label>
+                                <input type="range" id="hours-slider" min="0.5" max="8" step="0.5" value="3" class="w-full">
+                                <div class="flex justify-between text-sm text-gray-400 mt-1">
+                                    <span>0.5h</span>
+                                    <span id="hours-count" class="text-white font-medium">3h</span>
+                                    <span>8h</span>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-300">Your hourly rate ($)</label>
+                                <input type="range" id="rate-slider" min="10" max="200" value="50" class="w-full">
+                                <div class="flex justify-between text-sm text-gray-400 mt-1">
+                                    <span>$10</span>
+                                    <span id="rate-count" class="text-white font-medium">$50</span>
+                                    <span>$200</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Results -->
+                    <div class="glass-card rounded-2xl p-8">
+                        <h3 class="text-xl font-bold mb-6 text-white">Your Potential Savings</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="text-center p-6 bg-gray-800 rounded-lg">
+                                <div class="text-3xl font-bold text-green-400 mb-2" id="monthly-savings">$1,350</div>
+                                <div class="text-gray-400">Monthly savings with ShortifyAI</div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="text-center p-4 bg-gray-800 rounded-lg">
+                                    <div class="text-xl font-bold text-blue-400" id="time-savings">30h</div>
+                                    <div class="text-sm text-gray-400">Hours saved monthly</div>
+                                </div>
+                                <div class="text-center p-4 bg-gray-800 rounded-lg">
+                                    <div class="text-xl font-bold text-purple-400" id="annual-savings">$16,200</div>
+                                    <div class="text-sm text-gray-400">Annual savings</div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <div class="text-sm text-gray-400 mb-2">Return on Investment</div>
+                                <div class="text-2xl font-bold text-orange-400" id="roi-percentage">4,650%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="hero-text text-4xl font-bold mb-4 text-white">Frequently Asked Questions</h2>
+                <p class="text-xl text-gray-400">Everything you need to know about ShortifyAI</p>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <button class="faq-toggle w-full text-left flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-white">How accurate is the AI clip detection?</h3>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden mt-4 text-gray-400">
+                        Our AI clip detection achieves 98% accuracy by analyzing multiple signals including facial expressions, voice tone changes, visual transitions, and engagement patterns. The system continuously learns from millions of videos to improve its detection capabilities.
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6">
+                    <button class="faq-toggle w-full text-left flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-white">Can I use ShortifyAI for client work?</h3>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden mt-4 text-gray-400">
+                        Yes! Our Pro and Enterprise plans include commercial usage rights, allowing you to use ShortifyAI for client work, agency projects, and commercial content creation. The Enterprise plan also offers white-label options for agencies.
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6">
+                    <button class="faq-toggle w-full text-left flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-white">What platforms does ShortifyAI support?</h3>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden mt-4 text-gray-400">
+                        ShortifyAI optimizes content for all major platforms including YouTube Shorts, TikTok, Instagram Reels, Facebook Stories, LinkedIn Video, and Twitter Video. Each platform gets automatically optimized aspect ratios, durations, and format specifications.
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6">
+                    <button class="faq-toggle w-full text-left flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-white">How does the viral prediction work?</h3>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden mt-4 text-gray-400">
+                        Our viral prediction AI analyzes current trending patterns, engagement metrics, audio trends, and content characteristics across platforms. It compares your content against millions of successful videos to predict engagement potential and suggest improvements.
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6">
+                    <button class="faq-toggle w-full text-left flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-white">Is there a limit on video length?</h3>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content hidden mt-4 text-gray-400">
+                        The Starter plan supports videos up to 10 minutes long, while Pro and Enterprise plans support videos up to 2 hours in length. This accommodates everything from short clips to full-length interviews and podcasts.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-mesh">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="hero-text text-4xl font-bold mb-6 text-white">Ready to Get Started?</h2>
+            <p class="text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
+                Join thousands of creators who are already saving hours of editing time and growing their audience with ShortifyAI.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="btn-primary px-8 py-4 rounded-lg text-white font-semibold text-lg">
+                    Start Free Trial
+                </button>
+                <button class="px-8 py-4 rounded-lg border border-white/30 text-white font-semibold text-lg hover:bg-white/10 transition-colors">
+                    Schedule Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">S</span>
+                    </div>
+                    <span class="hero-text text-xl font-bold">ShortifyAI</span>
+                </div>
+                <p class="text-gray-400 mb-4">Transforming long-form content into viral shorts with AI</p>
+                <p class="text-gray-500 text-sm">© 2025 ShortifyAI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Billing toggle functionality
+        const billingToggle = document.getElementById('billing-toggle');
+        const priceElements = document.querySelectorAll('[data-monthly][data-yearly]');
+        let isYearly = false;
+
+        billingToggle.addEventListener('click', function() {
+            isYearly = !isYearly;
+            const toggle = this.querySelector('span');
+            
+            if (isYearly) {
+                toggle.style.transform = 'translateX(1.5rem)';
+                billingToggle.style.backgroundColor = '#0066ff';
+            } else {
+                toggle.style.transform = 'translateX(0.25rem)';
+                billingToggle.style.backgroundColor = '#374151';
+            }
+            
+            updatePrices();
+        });
+
+        function updatePrices() {
+            priceElements.forEach(element => {
+                const monthlyPrice = element.dataset.monthly;
+                const yearlyPrice = element.dataset.yearly;
+                
+                if (isYearly && yearlyPrice) {
+                    element.textContent = '$' + yearlyPrice;
+                } else {
+                    element.textContent = '$' + monthlyPrice;
+                }
+            });
+        }
+
+        // ROI Calculator
+        const videoSlider = document.getElementById('video-slider');
+        const hoursSlider = document.getElementById('hours-slider');
+        const rateSlider = document.getElementById('rate-slider');
+        
+        const videoCount = document.getElementById('video-count');
+        const hoursCount = document.getElementById('hours-count');
+        const rateCount = document.getElementById('rate-count');
+        
+        const monthlySavings = document.getElementById('monthly-savings');
+        const timeSavings = document.getElementById('time-savings');
+        const annualSavings = document.getElementById('annual-savings');
+        const roiPercentage = document.getElementById('roi-percentage');
+
+        function updateCalculator() {
+            const videos = parseInt(videoSlider.value);
+            const hours = parseFloat(hoursSlider.value);
+            const rate = parseInt(rateSlider.value);
+            
+            videoCount.textContent = videos;
+            hoursCount.textContent = hours + 'h';
+            rateCount.textContent = '$' + rate;
+            
+            // Calculate savings
+            const manualTime = videos * hours;
+            const aiTime = videos * 0.1; // 6 minutes per video
+            const timeSaved = manualTime - aiTime;
+            const costSavings = timeSaved * rate;
+            const annualCostSavings = costSavings * 12;
+            const shortifyAIcost = 29; // Pro plan monthly cost
+            const roi = ((costSavings - shortifyAIcost) / shortifyAIcost) * 100;
+            
+            timeSavings.textContent = Math.round(timeSaved) + 'h';
+            monthlySavings.textContent = '$' + Math.round(costSavings).toLocaleString();
+            annualSavings.textContent = '$' + Math.round(annualCostSavings).toLocaleString();
+            roiPercentage.textContent = Math.round(roi) + '%';
+        }
+
+        videoSlider.addEventListener('input', updateCalculator);
+        hoursSlider.addEventListener('input', updateCalculator);
+        rateSlider.addEventListener('input', updateCalculator);
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-toggle').forEach(button => {
+            button.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('svg');
+                
+                if (content.classList.contains('hidden')) {
+                    content.classList.remove('hidden');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    content.classList.add('hidden');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+
+        // Initialize calculator
+        updateCalculator();
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const element = entry.target;
+                    
+                    if (element.classList.contains('pricing-card')) {
+                        anime({
+                            targets: element,
+                            opacity: [0, 1],
+                            translateY: [30, 0],
+                            duration: 600,
+                            easing: 'easeOutCubic'
+                        });
+                    } else {
+                        anime({
+                            targets: element,
+                            opacity: [0, 1],
+                            translateY: [30, 0],
+                            duration: 600,
+                            easing: 'easeOutCubic'
+                        });
+                    }
+                    
+                    observer.unobserve(element);
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('section, .pricing-card, .glass-card').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

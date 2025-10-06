@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Features - ShortifyAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-text { font-family: 'Poppins', sans-serif; }
+        .gradient-mesh {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease-in-out infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .demo-interface {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 2px solid #333;
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #0066ff;
+            border-radius: 50%;
+            border: 3px solid #1a1a1a;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% - 1rem);
+            background: linear-gradient(to bottom, #0066ff, transparent);
+        }
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #0066ff;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0066ff, #0052cc);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 102, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-gray-900/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">S</span>
+                    </div>
+                    <span class="hero-text text-xl font-bold">ShortifyAI</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-gray-300 hover:text-white">Home</a>
+                    <a href="#" class="nav-link text-white font-medium">Features</a>
+                    <a href="pricing.html" class="nav-link text-gray-300 hover:text-white">Pricing</a>
+                    <button class="btn-primary px-6 py-2 rounded-lg text-white font-medium">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-16 gradient-mesh overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="hero-text text-5xl md:text-6xl font-bold mb-6 text-white">
+                Advanced AI Features
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-3xl mx-auto">
+                Discover the powerful AI capabilities that make ShortifyAI the ultimate tool for content creators. 
+                From intelligent clipping to viral prediction, we've got you covered.
+            </p>
+        </div>
+    </section>
+
+    <!-- AI Clip Editor Demo -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="hero-text text-4xl font-bold mb-4 text-white">AI-Powered Clip Editor</h2>
+                <p class="text-xl text-gray-400">Experience real-time editing with our intelligent interface</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Demo Interface -->
+                <div class="demo-interface rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-white">AI Clip Editor</h3>
+                        <div class="flex space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video Preview -->
+                    <div class="bg-gray-800 rounded-lg h-64 mb-4 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20"></div>
+                        <div class="text-center z-10">
+                            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                            <p class="text-white font-medium">AI Generated Preview</p>
+                            <p class="text-gray-400 text-sm">0:30 / 2:45</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Timeline -->
+                    <div class="bg-gray-800 rounded-lg p-4 mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-400">Timeline</span>
+                            <span class="text-sm text-gray-400">AI Analysis</span>
+                        </div>
+                        <div class="relative h-8 bg-gray-700 rounded">
+                            <div class="absolute top-0 left-0 h-full bg-gradient-to-r from-blue-500 to-green-500 rounded" style="width: 35%"></div>
+                            <div class="absolute top-0 left-1/3 h-full bg-gradient-to-r from-green-500 to-purple-500 rounded" style="width: 25%"></div>
+                            <div class="absolute top-0 right-0 h-full bg-gradient-to-r from-purple-500 to-red-500 rounded" style="width: 30%"></div>
+                            <div class="absolute top-0 left-1/2 w-1 h-full bg-white rounded-full transform -translate-x-1/2"></div>
+                        </div>
+                        <div class="flex justify-between text-xs text-gray-400 mt-1">
+                            <span>0:00</span>
+                            <span>2:45</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Controls -->
+                    <div class="grid grid-cols-3 gap-4">
+                        <button class="bg-gray-700 hover:bg-gray-600 text-white py-2 px-4 rounded-lg transition-colors">
+                            Add Caption
+                        </button>
+                        <button class="bg-gray-700 hover:bg-gray-600 text-white py-2 px-4 rounded-lg transition-colors">
+                            Trim Clip
+                        </button>
+                        <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg transition-colors">
+                            Export
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Features List -->
+                <div class="space-y-6">
+                    <div class="timeline-item">
+                        <h3 class="text-xl font-bold mb-2 text-white">Smart Scene Detection</h3>
+                        <p class="text-gray-400">AI automatically identifies the most engaging moments in your video using advanced computer vision and audio analysis.</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h3 class="text-xl font-bold mb-2 text-white">Auto-Reframing</h3>
+                        <p class="text-gray-400">Intelligently crops and reframes your content for optimal viewing on each platform without losing important visual elements.</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h3 class="text-xl font-bold mb-2 text-white">Caption Generation</h3>
+                        <p class="text-gray-400">Automatically generates accurate captions with customizable styles, fonts, and animations to boost engagement.</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h3 class="text-xl font-bold mb-2 text-white">Real-time Preview</h3>
+                        <p class="text-gray-400">See your changes instantly with our real-time preview system that shows exactly how your clips will look on each platform.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Analytics Dashboard -->
+    <section class="py-20 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="hero-text text-4xl font-bold mb-4 text-white">AI Analytics & Insights</h2>
+                <p class="text-xl text-gray-400">Predict engagement and optimize your content strategy</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Analytics Chart -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-xl font-bold mb-4 text-white">Engagement Prediction</h3>
+                    <div id="analytics-chart" style="height: 300px;"></div>
+                </div>
+                
+                <!-- Virality Score -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-xl font-bold mb-4 text-white">Virality Score Analysis</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">Content Quality</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-32 bg-gray-700 rounded-full h-2">
+                                    <div class="bg-green-500 h-2 rounded-full" style="width: 92%"></div>
+                                </div>
+                                <span class="text-sm text-green-400">92%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">Trending Potential</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-32 bg-gray-700 rounded-full h-2">
+                                    <div class="bg-blue-500 h-2 rounded-full" style="width: 87%"></div>
+                                </div>
+                                <span class="text-sm text-blue-400">87%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">Audience Retention</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-32 bg-gray-700 rounded-full h-2">
+                                    <div class="bg-purple-500 h-2 rounded-full" style="width: 78%"></div>
+                                </div>
+                                <span class="text-sm text-purple-400">78%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">Shareability</span>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-32 bg-gray-700 rounded-full h-2">
+                                    <div class="bg-orange-500 h-2 rounded-full" style="width: 85%"></div>
+                                </div>
+                                <span class="text-sm text-orange-400">85%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-gray-600 pt-4 mt-6">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-white mb-2">86%</div>
+                                <div class="text-gray-400">Overall Virality Score</div>
+                                <div class="text-sm text-green-400 mt-1">High potential for viral content</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Grid -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="hero-text text-4xl font-bold mb-4 text-white">Powerful AI Features</h2>
+                <p class="text-xl text-gray-400">Everything you need to create viral content</p>
+            </div>
+            
+            <div class="feature-grid grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Smart Clip Detection</h3>
+                    <p class="text-gray-400">AI analyzes facial expressions, voice tone, and visual cues to identify the most engaging moments automatically.</p>
+                </div>
+                
+                <div class="feature-card glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Auto Captions</h3>
+                    <p class="text-gray-400">Generate accurate captions in 98+ languages with customizable fonts, colors, and animations.</p>
+                </div>
+                
+                <div class="feature-card glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Auto Reframing</h3>
+                    <p class="text-gray-400">Intelligently adjusts aspect ratios for different platforms while keeping the main subject in focus.</p>
+                </div>
+                
+                <div class="feature-card glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Viral Prediction</h3>
+                    <p class="text-gray-400">AI predicts the viral potential of your content based on trending patterns and engagement metrics.</p>
+                </div>
+                
+                <div class="feature-card glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-red-500 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Trending Audio</h3>
+                    <p class="text-gray-400">Automatically suggests and integrates trending audio clips to boost your content's viral potential.</p>
+                </div>
+                
+                <div class="feature-card glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 bg-indigo-500 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Batch Processing</h3>
+                    <p class="text-gray-400">Process multiple videos simultaneously and create content calendars for consistent posting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="py-20 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="hero-text text-4xl font-bold mb-4 text-white">AI vs Manual Editing</h2>
+                <p class="text-xl text-gray-400">See how ShortifyAI compares to traditional editing methods</p>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full glass-card rounded-2xl overflow-hidden">
+                    <thead class="bg-gray-700">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-white font-semibold">Feature</th>
+                            <th class="px-6 py-4 text-center text-white font-semibold">Manual Editing</th>
+                            <th class="px-6 py-4 text-center text-white font-semibold">ShortifyAI</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-600">
+                        <tr class="hover:bg-gray-700/50">
+                            <td class="px-6 py-4 text-white">Time per video</td>
+                            <td class="px-6 py-4 text-center text-gray-400">2-4 hours</td>
+                            <td class="px-6 py-4 text-center text-green-400">2-5 minutes</td>
+                        </tr>
+                        <tr class="hover:bg-gray-700/50">
+                            <td class="px-6 py-4 text-white">Clip detection accuracy</td>
+                            <td class="px-6 py-4 text-center text-gray-400">Subjective</td>
+                            <td class="px-6 py-4 text-center text-green-400">98% AI accuracy</td>
+                        </tr>
+                        <tr class="hover:bg-gray-700/50">
+                            <td class="px-6 py-4 text-white">Multi-platform optimization</td>
+                            <td class="px-6 py-4 text-center text-red-400">Manual resizing</td>
+                            <td class="px-6 py-4 text-center text-green-400">Auto reframing</td>
+                        </tr>
+                        <tr class="hover:bg-gray-700/50">
+                            <td class="px-6 py-4 text-white">Caption generation</td>
+                            <td class="px-6 py-4 text-center text-red-400">Manual typing</td>
+                            <td class="px-6 py-4 text-center text-green-400">Auto captions (98+ languages)</td>
+                        </tr>
+                        <tr class="hover:bg-gray-700/50">
+                            <td class="px-6 py-4 text-white">Viral prediction</td>
+                            <td class="px-6 py-4 text-center text-red-400">Guesswork</td>
+                            <td class="px-6 py-4 text-center text-green-400">AI-powered analysis</td>
+                        </tr>
+                        <tr class="hover:bg-gray-700/50">
+                            <td class="px-6 py-4 text-white">Batch processing</td>
+                            <td class="px-6 py-4 text-center text-red-400">Not feasible</td>
+                            <td class="px-6 py-4 text-center text-green-400">Unlimited videos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-mesh">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="hero-text text-4xl font-bold mb-6 text-white">Ready to Transform Your Content?</h2>
+            <p class="text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
+                Join thousands of creators who are already using ShortifyAI to grow their audience and save hours of editing time.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="btn-primary px-8 py-4 rounded-lg text-white font-semibold text-lg">
+                    Start Free Trial
+                </button>
+                <button class="px-8 py-4 rounded-lg border border-white/30 text-white font-semibold text-lg hover:bg-white/10 transition-colors">
+                    Watch Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">S</span>
+                    </div>
+                    <span class="hero-text text-xl font-bold">ShortifyAI</span>
+                </div>
+                <p class="text-gray-400 mb-4">Transforming long-form content into viral shorts with AI</p>
+                <p class="text-gray-500 text-sm">© 2025 ShortifyAI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize analytics chart
+        document.addEventListener('DOMContentLoaded', function() {
+            const chartDom = document.getElementById('analytics-chart');
+            const myChart = echarts.init(chartDom);
+            
+            const option = {
+                backgroundColor: 'transparent',
+                tooltip: {
+                    trigger: 'axis',
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    borderColor: '#0066ff',
+                    textStyle: {
+                        color: '#fff'
+                    }
+                },
+                legend: {
+                    data: ['Views', 'Engagement', 'Shares'],
+                    textStyle: {
+                        color: '#fff'
+                    }
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'category',
+                    boundaryGap: false,
+                    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    axisLine: {
+                        lineStyle: {
+                            color: '#374151'
+                        }
+                    },
+                    axisLabel: {
+                        color: '#9CA3AF'
+                    }
+                },
+                yAxis: {
+                    type: 'value',
+                    axisLine: {
+                        lineStyle: {
+                            color: '#374151'
+                        }
+                    },
+                    axisLabel: {
+                        color: '#9CA3AF'
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: '#374151'
+                        }
+                    }
+                },
+                series: [
+                    {
+                        name: 'Views',
+                        type: 'line',
+                        stack: 'Total',
+                        data: [120, 132, 101, 134, 90, 230, 210],
+                        itemStyle: {
+                            color: '#0066ff'
+                        },
+                        areaStyle: {
+                            color: {
+                                type: 'linear',
+                                x: 0,
+                                y: 0,
+                                x2: 0,
+                                y2: 1,
+                                colorStops: [{
+                                    offset: 0, color: 'rgba(0, 102, 255, 0.3)'
+                                }, {
+                                    offset: 1, color: 'rgba(0, 102, 255, 0.05)'
+                                }]
+                            }
+                        }
+                    },
+                    {
+                        name: 'Engagement',
+                        type: 'line',
+                        stack: 'Total',
+                        data: [220, 182, 191, 234, 290, 330, 310],
+                        itemStyle: {
+                            color: '#00cc66'
+                        },
+                        areaStyle: {
+                            color: {
+                                type: 'linear',
+                                x: 0,
+                                y: 0,
+                                x2: 0,
+                                y2: 1,
+                                colorStops: [{
+                                    offset: 0, color: 'rgba(0, 204, 102, 0.3)'
+                                }, {
+                                    offset: 1, color: 'rgba(0, 204, 102, 0.05)'
+                                }]
+                            }
+                        }
+                    },
+                    {
+                        name: 'Shares',
+                        type: 'line',
+                        stack: 'Total',
+                        data: [150, 232, 201, 154, 190, 330, 410],
+                        itemStyle: {
+                            color: '#8b5cf6'
+                        },
+                        areaStyle: {
+                            color: {
+                                type: 'linear',
+                                x: 0,
+                                y: 0,
+                                x2: 0,
+                                y2: 1,
+                                colorStops: [{
+                                    offset: 0, color: 'rgba(139, 92, 246, 0.3)'
+                                }, {
+                                    offset: 1, color: 'rgba(139, 92, 246, 0.05)'
+                                }]
+                            }
+                        }
+                    }
+                ]
+            };
+            
+            myChart.setOption(option);
+            
+            // Make chart responsive
+            window.addEventListener('resize', function() {
+                myChart.resize();
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const element = entry.target;
+                    
+                    if (element.classList.contains('feature-grid')) {
+                        anime({
+                            targets: element.children,
+                            opacity: [0, 1],
+                            translateY: [30, 0],
+                            duration: 600,
+                            delay: anime.stagger(100),
+                            easing: 'easeOutCubic'
+                        });
+                    } else {
+                        anime({
+                            targets: element,
+                            opacity: [0, 1],
+                            translateY: [30, 0],
+                            duration: 600,
+                            easing: 'easeOutCubic'
+                        });
+                    }
+                    
+                    observer.unobserve(element);
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('section, .feature-grid, .glass-card, .demo-interface').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
